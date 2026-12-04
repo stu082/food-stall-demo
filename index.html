@@ -592,7 +592,7 @@
       scoreEl.textContent = 0;
       timeEl.textContent = GAME_SECONDS;
             startBtn.style.display = "none";
-            hideScoreForm();
+      hideScoreForm();
       gameToken = null;
       fetchGameToken();
       requestAnimationFrame(loop);
@@ -780,7 +780,7 @@
         const res = await fetch("/.netlify/functions/submit-score", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name: name, score: score, token: gameToken })
+          body: JSON.stringify({ name: name, score: score, token: gameToken })
         });
         const result = await res.json();
         if (!res.ok) throw new Error(result.error || "Could not save");
