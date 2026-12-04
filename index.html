@@ -592,7 +592,9 @@
       scoreEl.textContent = 0;
       timeEl.textContent = GAME_SECONDS;
             startBtn.style.display = "none";
-      hideScoreForm();
+            hideScoreForm();
+      gameToken = null;
+      fetchGameToken();
       requestAnimationFrame(loop);
     }
 
@@ -778,7 +780,7 @@
         const res = await fetch("/.netlify/functions/submit-score", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name, score: score })
+                    body: JSON.stringify({ name: name, score: score, token: gameToken })
         });
         const result = await res.json();
         if (!res.ok) throw new Error(result.error || "Could not save");
@@ -790,6 +792,18 @@
         submitBtn.disabled = false;
       }
     });
+        // ----- Game ticket (asked from the server when a round starts) -----
+    let gameToken = null;
+
+    async function fetchGameToken() {
+      try {
+        const res = await fetch("/.netlify/functions/start-game");
+        const data = await res.json();
+        gameToken = data.token;
+      } catch (err) {
+        console.error("Could not get a game ticket:", err);
+      }
+    }
   </script>
 </body>
 </html>
